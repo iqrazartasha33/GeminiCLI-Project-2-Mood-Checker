@@ -1,0 +1,49 @@
+def analyze_mood(sentence):
+    """
+    Analyzes a sentence to determine if it sounds happy, sad, or angry.
+    """
+    happy_words = ['happy', 'joy', 'good', 'great', 'love', 'excited', 'wonderful', 'amazing', 'fantastic', 'pleased']
+    sad_words = ['sad', 'cry', 'bad', 'terrible', 'awful', 'unhappy', 'depressed', 'miserable', 'sorry', 'heartbroken']
+    angry_words = ['angry', 'hate', 'furious', 'mad', 'rage', 'annoyed', 'irritated', 'frustrated', 'pissed']
+
+    sentence = sentence.lower()
+    words = sentence.split()
+
+    happy_score = 0
+    sad_score = 0
+    angry_score = 0
+
+    for word in words:
+        if word in happy_words:
+            happy_score += 1
+        elif word in sad_words:
+            sad_score += 1
+        elif word in angry_words:
+            angry_score += 1
+
+    if happy_score > sad_score and happy_score > angry_score:
+        return "Happy"
+    elif sad_score > happy_score and sad_score > angry_score:
+        return "Sad"
+    elif angry_score > happy_score and angry_score > sad_score:
+        return "Angry"
+    elif happy_score > 0 and happy_score == sad_score:
+        return "Happy/Sad"
+    elif happy_score > 0 and happy_score == angry_score:
+        return "Happy/Angry"
+    elif sad_score > 0 and sad_score == angry_score:
+        return "Sad/Angry"
+    else:
+        return "Neutral"
+
+
+if __name__ == "__main__":
+    print("--- Simple Mood Checker ---")
+
+    while True:
+        user_input = input("\nEnter a sentence to analyze (or type 'quit' to exit): ")
+        if user_input.lower() == 'quit':
+            print("Goodbye! 👋")
+            break
+        mood = analyze_mood(user_input)
+        print(f"The sentence sounds: {mood}")
